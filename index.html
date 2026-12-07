@@ -1,111 +1,389 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#103e46">
-  <title>Dental-TriageBench · EMNLP 2026</title>
-  <meta name="description" content="A benchmark of 246 dental cases for evaluating how multimodal models combine patient complaints and panoramic radiographs to plan referrals. Published at EMNLP 2026.">
-  <meta property="og:title" content="Dental-TriageBench · EMNLP 2026">
-  <meta property="og:description" content="Benchmarking Multimodal Reasoning for Hierarchical Dental Triage">
-  <meta property="og:image" content="https://maxxnotmarx.github.io/Dental-TriageBench/assets/triage.webp">
-  <link rel="icon" href="assets/tooth.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="page.js" defer></script>
+  <title>Dental-TriageBench: Benchmarking Multimodal Reasoning for Hierarchical Dental Triage | EMNLP 2026</title>
+  <meta name="description" content="Dental-TriageBench is an expert-annotated benchmark of 246 outpatient dental cases pairing chief complaints and panoramic radiographs (OPGs) with hierarchical triage labels and golden clinical rationales. Accepted at EMNLP 2026.">
+  <meta property="og:title" content="Dental-TriageBench: Benchmarking Multimodal Reasoning for Hierarchical Dental Triage">
+  <meta property="og:description" content="Accepted at EMNLP 2026. 246 expert-annotated cases across 8 referral domains and 22 treatment labels, benchmarking 21 MLLMs against junior dentists.">
+  <meta property="og:image" content="https://maxxnotmarx.github.io/Dental-TriageBench/static/images/overview_og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="icon" href="static/images/tooth.svg" type="image/svg+xml">
 </head>
 <body>
-  <a class="skip" href="#overview">Skip to overview</a>
-  <header class="mast"><div class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/tooth.svg" width="31" height="31" alt="">Dental-TriageBench</a>
-    <nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></nav>
-  </div></header>
-  <main id="top">
-    <section class="hero" aria-labelledby="title">
-      <div class="wrap">
-        <p class="venue">Accepted at <strong>EMNLP 2026</strong><span aria-hidden="true"> / </span>Main Conference</p>
-        <h1 id="title"><span class="name">Dental-<span>TriageBench</span></span><span class="subtitle">Benchmarking Multimodal Reasoning for Hierarchical Dental Triage</span></h1>
-        <div class="authors"><span>Ziyi He<sup>1*</sup>,</span> <span>Yushi Feng<sup>1*</sup>,</span> <span>Shuangyu Yang<sup>2,3</sup>,</span> <span>Yinghao Zhu<sup>1</sup>,</span> <span>Xichen Zhang<sup>5</sup>,</span> <span>Tai Pak Chuen Patrick<sup>2,3</sup>,</span> <span>Lo Hei Yuet<sup>2,3</sup>,</span> <span>Songying Wu<sup>2,3,4</sup>,</span> <span>Weifa Yang<sup>2,3†</sup>,</span> <span>Lequan Yu<sup>1†</sup></span></div>
-        <div class="affiliations"><span><sup>1</sup>School of Computing and Data Science, The University of Hong Kong</span> <span><sup>2</sup>Faculty of Dentistry, The University of Hong Kong</span> <span><sup>3</sup>The Prince Philip Dental Hospital</span> <span><sup>4</sup>Li Ka Shing Faculty of Medicine, The University of Hong Kong</span> <span><sup>5</sup>The Hong Kong University of Science and Technology</span></div>
-        <p class="notes">* Equal contribution <span>† Corresponding authors</span></p>
-        <div class="actions">
-          <a class="action" href="https://aclanthology.org/2026.emnlp-main.174.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>Paper</a>
-          <a class="action" href="https://huggingface.co/datasets/Maxnotmarx/Dental-TriageBench" target="_blank" rel="noopener"><span aria-hidden="true">🤗</span>Hugging Face</a>
+
+<!-- ================= Title & authors ================= -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <div class="venue-wrap">
+        <span class="venue-badge">Accepted at <strong>EMNLP 2026</strong> <span class="venue-dot">&middot;</span> Main Conference</span>
+      </div>
+
+      <h1 class="title is-1 publication-title"><span class="dt-name">Dental-TriageBench</span>: Benchmarking Multimodal Reasoning for Hierarchical Dental Triage</h1>
+
+      <div class="is-size-5 publication-authors">
+        <span class="author-block">Ziyi He<sup>1*</sup>,</span>
+        <span class="author-block">Yushi Feng<sup>1*</sup>,</span>
+        <span class="author-block">Shuangyu Yang<sup>2,3</sup>,</span>
+        <span class="author-block">Yinghao Zhu<sup>1</sup>,</span>
+        <span class="author-block">Xichen Zhang<sup>5</sup>,</span>
+        <span class="author-block">Tai Pak Chuen Patrick<sup>2,3</sup>,</span>
+        <span class="author-block">Lo Hei Yuet<sup>2,3</sup>,</span>
+        <span class="author-block">Songying Wu<sup>2,3,4</sup>,</span>
+        <span class="author-block">Weifa Yang<sup>2,3&dagger;</sup>,</span>
+        <span class="author-block">Lequan Yu<sup>1&dagger;</sup></span>
+      </div>
+
+      <div class="is-size-6 publication-affiliations">
+        <span class="author-block"><sup>1</sup>School of Computing and Data Science, The University of Hong Kong</span>
+        <span class="author-block"><sup>2</sup>Faculty of Dentistry, The University of Hong Kong</span>
+        <span class="author-block"><sup>3</sup>The Prince Philip Dental Hospital</span>
+        <span class="author-block"><sup>4</sup>Li Ka Shing Faculty of Medicine, The University of Hong Kong</span>
+        <span class="author-block"><sup>5</sup>The Hong Kong University of Science and Technology</span>
+      </div>
+      <div class="is-size-7 author-notes"><sup>*</sup>Equal contribution &nbsp;&nbsp; <sup>&dagger;</sup>Corresponding authors</div>
+
+      <div class="publication-links">
+        <a class="button is-dark is-rounded link-btn" href="https://aclanthology.org/2026.emnlp-main.174.pdf" target="_blank" rel="noopener">
+          <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
+        <a class="button is-dark is-rounded link-btn" href="https://huggingface.co/datasets/Maxnotmarx/Dental-TriageBench" target="_blank" rel="noopener">
+          <span class="icon">🤗</span><span>Hugging Face</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= Headline numbers ================= -->
+<section class="section pt-4">
+  <div class="container is-max-desktop">
+    <div class="stat-row">
+      <div class="stat-tile">
+        <div class="stat-label">Benchmark Scale</div>
+        <div class="stat-value">246</div>
+        <div class="stat-sub is-accent">Cases &middot; 8 domains &middot; 22 labels</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Multi-Domain Cases</div>
+        <div class="stat-value">78.9%</div>
+        <div class="stat-sub is-accent">Avg. 2.60 domains per case</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Best MLLM (22 Labels)</div>
+        <div class="stat-value">0.302</div>
+        <div class="stat-sub is-gap">Macro-F1 (vs. 0.402 human)</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-label">Best MLLM (8 Domains)</div>
+        <div class="stat-value">0.493</div>
+        <div class="stat-sub is-gap">Macro-F1 (vs. 0.562 human)</div>
+      </div>
+    </div>
+    <p class="stat-note">21 proprietary, open-source, and medical-domain MLLMs evaluated zero-shot against three licensed junior dentists.</p>
+  </div>
+</section>
+
+
+<!-- ================= Abstract & Task Teaser ================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <figure class="teaser wide-figure">
+      <img src="static/images/teaser.webp" alt="Multimodal dental triage task: given a patient's chief complaint and orthopantomogram (OPG), the model predicts a multi-label hierarchical referral plan.">
+      <figcaption><b>Multimodal dental triage.</b> At intake, a patient describes their perceived symptoms while a panoramic radiograph (OPG) reveals structural and often asymptomatic findings. A triage system must jointly reason over both modalities to predict a complete, multi-label referral plan.</figcaption>
+    </figure>
+
+    <h2 class="title is-3 has-text-centered">Abstract</h2>
+    <div class="content has-text-justified">
+      <p>Dental triage is a safety-critical clinical routing task that requires integrating multimodal clinical information (e.g., patient complaints and radiographic evidence) to determine complete referral plans. We present <b>Dental-TriageBench</b>, the first expert-annotated benchmark for reasoning-driven multimodal dental triage. Built from authentic outpatient workflows, it contains 246 de-identified cases annotated with expert-authored golden reasoning trajectories, together with hierarchical triage labels spanning 8 coarse-grained referral domains and 22 fine-grained treatment categories.</p>
+      <p>We benchmark 21 proprietary, open-source, and medical-domain MLLMs against three junior dentists serving as the human baseline, and find a substantial human&ndash;model gap, especially on fine-grained treatment-level triage (0.302 vs. 0.402 Macro-F1). Further analyses show that accurate triage requires integrating both chief complaint and OPG information, and that model errors concentrate on cases with multiple referral domains, where MLLMs tend to produce overly narrow referral sets and omission-heavy errors. Dental-TriageBench provides a realistic testbed for developing multimodal clinical AI systems that are more clinically grounded, coverage-aware, and safer for downstream care.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= Benchmark Overview ================= -->
+<section class="section section-alt">
+  <div class="container is-max-widescreen">
+    <h2 class="title is-3 has-text-centered">Benchmark Overview</h2>
+    <figure class="wide-figure">
+      <img src="static/images/overview.webp" alt="Overview of Dental-TriageBench: Steps 1-4 show data curation, independent senior dentist annotation, consensus verification, and ground-truth output; Step 5 summarizes benchmarking and key findings.">
+    </figure>
+  </div>
+  <div class="container is-max-desktop">
+    <div class="columns method-steps">
+      <div class="column">
+        <div class="step-num">1</div>
+        <h3 class="title is-5">Clinical curation</h3>
+        <p>Retrospectively collected from outpatient dental teaching hospital workflows. Every chief complaint and panoramic radiograph (OPG) is manually de-identified and quality-screened, yielding <b>246</b> authentic cases.</p>
+      </div>
+      <div class="column">
+        <div class="step-num">2</div>
+        <h3 class="title is-5">Dual-expert consensus</h3>
+        <p>Two licensed senior dentists independently assign structured triage labels and write golden clinical rationales for every case, then resolve all discrepancies through consensus discussion.</p>
+      </div>
+      <div class="column">
+        <div class="step-num">3</div>
+        <h3 class="title is-5">Hierarchical taxonomy</h3>
+        <p>Adapted from real hospital triage forms into <b>8</b> coarse-grained specialty domains and <b>22</b> fine-grained treatment categories reflecting clinical complexity and provider allocation.</p>
+      </div>
+      <div class="column">
+        <div class="step-num">4</div>
+        <h3 class="title is-5">Realistic complexity</h3>
+        <p>Preserves natural clinical prevalence rather than artificial class balance: cases average <b>2.60</b> positive referral domains, and <b>78.9%</b> involve multiple co-occurring conditions.</p>
+      </div>
+    </div>
+
+    <h3 class="title is-5 case-title">Distribution &amp; multi-domain complexity</h3>
+    <figure class="wide-figure">
+      <img loading="lazy" src="static/images/benchmark_stat.webp" alt="Data statistics of Dental-TriageBench: pie chart of domain shares (OMFS 33%, Perio 28%, Denture 9%, Endodontics 8%, Cariology 7%, Implants 7%, Crowns 4%, Bridges 3%) and bar chart of positive coarse domains per case (2 domains is most common at 35.4%).">
+      <figcaption><b>Data statistics of Dental-TriageBench.</b> <i>Left:</i> Naturally long-tailed domain prevalence led by OMFS (33%) and Periodontology (28%), while restorative categories such as Crowns (4%) and Bridges (3%) occur less frequently. <i>Right:</i> Only 21.1% of patients need a single referral domain; 78.9% require multi-domain coverage.</figcaption>
+    </figure>
+
+    <details class="extra-panel">
+      <summary>Inspect the full hierarchical triage taxonomy (8 domains &rarr; 22 fine-grained treatment labels)</summary>
+      <div class="panel-body">
+        <figure class="taxonomy-img">
+          <img loading="lazy" src="static/images/label_hierarchy.webp" alt="Complete hierarchical taxonomy of Dental-TriageBench with 8 coarse-grained referral domains and 22 fine-grained treatment categories.">
+          <figcaption class="has-text-centered">Complete two-level triage taxonomy adapted from outpatient hospital triage forms. Fine-grained labels reflect treatment complexity rather than definitive chairside diagnoses.</figcaption>
+        </figure>
+      </div>
+    </details>
+  </div>
+</section>
+
+
+<!-- ================= Main results ================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Main Results</h2>
+    <p class="section-lead">Zero-shot performance of 21 proprietary, open-source, and medical-domain MLLMs compared with three licensed junior dentists (Human Baseline) across both the 22 fine-grained treatment labels and the 8 aggregated coarse-grained referral domains.</p>
+    <div class="table-wrap">
+      <table class="results">
+        <thead>
+          <tr>
+            <th rowspan="2" class="left">Model</th>
+            <th colspan="4" class="grp sep">Fine-grained (22 labels)</th>
+            <th colspan="4" class="grp sep">Coarse-grained (8 domains)</th>
+          </tr>
+          <tr>
+            <th class="sep">Macro-F1</th><th>Macro-Rec</th><th>Micro-F1</th><th>Exact-Match</th>
+            <th class="sep">Macro-F1</th><th>Macro-Rec</th><th>Micro-F1</th><th>Exact-Match</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><td colspan="9">Proprietary MLLMs</td></tr>
+          <tr><td class="left">Claude-Sonnet-4-5-20250929</td><td class="sep">0.269</td><td>0.275</td><td>0.350</td><td>0.024</td><td class="sep">0.442</td><td>0.466</td><td>0.565</td><td>0.130</td></tr>
+          <tr><td class="left">Claude-Opus-4.7</td><td class="sep">0.288</td><td><u>0.298</u></td><td>0.420</td><td>0.077</td><td class="sep">0.463</td><td><u>0.468</u></td><td>0.634</td><td>0.171</td></tr>
+          <tr><td class="left">GPT-5.2</td><td class="sep">0.272</td><td>0.239</td><td>0.404</td><td>0.041</td><td class="sep">0.398</td><td>0.320</td><td>0.576</td><td>0.215</td></tr>
+          <tr><td class="left">GPT-5.5</td><td class="sep">0.284</td><td>0.242</td><td>0.422</td><td><u>0.098</u></td><td class="sep">0.437</td><td>0.363</td><td>0.581</td><td>0.195</td></tr>
+          <tr><td class="left">Gemini-3-Flash</td><td class="sep"><b>0.302</b></td><td><b>0.310</b></td><td><b>0.459</b></td><td>0.049</td><td class="sep"><u>0.488</u></td><td><b>0.492</b></td><td><b>0.656</b></td><td><u>0.220</u></td></tr>
+          <tr><td class="left">Gemini-3-Pro</td><td class="sep"><u>0.294</u></td><td>0.262</td><td><u>0.447</u></td><td><b>0.118</b></td><td class="sep"><b>0.493</b></td><td>0.444</td><td><u>0.641</u></td><td><b>0.224</b></td></tr>
+          <tr><td class="left">Grok-4</td><td class="sep">0.232</td><td>0.187</td><td>0.329</td><td>0.094</td><td class="sep">0.392</td><td>0.317</td><td>0.529</td><td>0.187</td></tr>
+          <tr><td class="left">Kimi-K2.5</td><td class="sep">0.249</td><td>0.204</td><td>0.348</td><td>0.053</td><td class="sep">0.393</td><td>0.311</td><td>0.537</td><td>0.187</td></tr>
+          <tr><td class="left">Qwen-VL-Max-Latest</td><td class="sep">0.222</td><td>0.206</td><td>0.283</td><td>0.037</td><td class="sep">0.398</td><td>0.319</td><td>0.517</td><td>0.183</td></tr>
+
+          <tr class="group"><td colspan="9">Open-source MLLMs</td></tr>
+          <tr><td class="left">GLM-4.1V-9B-Thinking</td><td class="sep">0.072</td><td>0.050</td><td>0.086</td><td>0.016</td><td class="sep">0.133</td><td>0.089</td><td>0.182</td><td>0.069</td></tr>
+          <tr><td class="left">InternVL3_5-8B</td><td class="sep">0.088</td><td>0.056</td><td>0.093</td><td>0.016</td><td class="sep">0.176</td><td>0.104</td><td>0.196</td><td>0.045</td></tr>
+          <tr><td class="left">MiMo-VL-7B-RL</td><td class="sep"><u>0.125</u></td><td><u>0.093</u></td><td><u>0.175</u></td><td>0.020</td><td class="sep"><u>0.266</u></td><td><u>0.184</u></td><td><u>0.386</u></td><td><u>0.146</u></td></tr>
+          <tr><td class="left">Ministral-3-14B-Instruct-2512</td><td class="sep"><b>0.189</b></td><td><b>0.158</b></td><td><b>0.247</b></td><td><b>0.029</b></td><td class="sep"><b>0.327</b></td><td><b>0.254</b></td><td><b>0.453</b></td><td><b>0.163</b></td></tr>
+          <tr><td class="left">Qwen2.5-VL-7B-Instruct</td><td class="sep">0.101</td><td>0.077</td><td>0.148</td><td><u>0.024</u></td><td class="sep">0.191</td><td>0.135</td><td>0.301</td><td>0.102</td></tr>
+          <tr><td class="left">Qwen3-VL-8B-Instruct</td><td class="sep">0.089</td><td>0.064</td><td>0.127</td><td><u>0.024</u></td><td class="sep">0.208</td><td>0.131</td><td>0.281</td><td>0.106</td></tr>
+          <tr><td class="left">LLaVA-onevision-qwen2-7b</td><td class="sep">0.064</td><td>0.049</td><td>0.095</td><td>0.000</td><td class="sep">0.134</td><td>0.084</td><td>0.187</td><td>0.045</td></tr>
+          <tr><td class="left">LLaVA-v1.6-mistral-7b-hf</td><td class="sep">0.014</td><td>0.008</td><td>0.019</td><td>0.004</td><td class="sep">0.032</td><td>0.017</td><td>0.058</td><td>0.008</td></tr>
+
+          <tr class="group"><td colspan="9">Medical MLLMs</td></tr>
+          <tr><td class="left">HuatuoGPT-Vision-7B</td><td class="sep">0.074</td><td><u>0.058</u></td><td>0.101</td><td>0.004</td><td class="sep">0.121</td><td>0.072</td><td>0.188</td><td>0.061</td></tr>
+          <tr><td class="left">Lingshu-7B</td><td class="sep"><u>0.076</u></td><td>0.056</td><td><u>0.115</u></td><td><u>0.012</u></td><td class="sep"><u>0.172</u></td><td><u>0.108</u></td><td><u>0.277</u></td><td><u>0.094</u></td></tr>
+          <tr><td class="left">MedGemma-27b-it</td><td class="sep"><b>0.121</b></td><td><b>0.094</b></td><td><b>0.173</b></td><td><b>0.029</b></td><td class="sep"><b>0.266</b></td><td><b>0.194</b></td><td><b>0.357</b></td><td><b>0.130</b></td></tr>
+          <tr><td class="left">MedGemma-1.5-4b-it</td><td class="sep">0.059</td><td>0.036</td><td>0.068</td><td>0.008</td><td class="sep">0.116</td><td>0.068</td><td>0.140</td><td>0.041</td></tr>
+
+          <tr class="human"><td class="left">Human Baseline</td><td class="sep">0.402</td><td>0.431</td><td>0.525</td><td>0.083</td><td class="sep">0.562</td><td>0.613</td><td>0.727</td><td>0.272</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Within each model category, <b>bold</b> and <u>underline</u> mark the best and second-best result in each column. Even the strongest proprietary MLLMs trail junior dentists by ~0.10 Macro-F1 on fine-grained labels, while current medical MLLMs do not surpass general-purpose open models. Aggregating to 8 coarse domains substantially narrows the gap, making specialty-level routing a more realistic near-term target.</p>
+
+    <details class="extra-panel">
+      <summary>Individual performance of the three junior dentists (Human Baseline breakdown)</summary>
+      <div class="panel-body">
+        <div class="table-wrap">
+          <table class="results compact">
+            <thead>
+              <tr>
+                <th rowspan="2" class="left">Rater</th>
+                <th colspan="4" class="grp sep">Fine-grained (22 labels)</th>
+                <th colspan="4" class="grp sep">Coarse-grained (8 domains)</th>
+              </tr>
+              <tr>
+                <th class="sep">Macro-F1</th><th>Macro-Rec</th><th>Micro-F1</th><th>Exact-Match</th>
+                <th class="sep">Macro-F1</th><th>Macro-Rec</th><th>Micro-F1</th><th>Exact-Match</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="left">Junior Dentist 1</td><td class="sep">0.394</td><td>0.440</td><td>0.511</td><td>0.049</td><td class="sep">0.567</td><td>0.647</td><td>0.696</td><td>0.203</td></tr>
+              <tr><td class="left">Junior Dentist 2</td><td class="sep">0.409</td><td>0.439</td><td>0.520</td><td>0.077</td><td class="sep">0.547</td><td>0.604</td><td>0.730</td><td>0.260</td></tr>
+              <tr><td class="left">Junior Dentist 3</td><td class="sep">0.402</td><td>0.413</td><td>0.546</td><td>0.122</td><td class="sep">0.571</td><td>0.586</td><td>0.754</td><td>0.354</td></tr>
+              <tr class="human"><td class="left">Average</td><td class="sep">0.402</td><td>0.431</td><td>0.525</td><td>0.083</td><td class="sep">0.562</td><td>0.613</td><td>0.727</td><td>0.272</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </section>
-    <div class="metrics wrap" aria-label="Benchmark statistics">
-      <div><strong>246</strong><span>Outpatient cases</span></div>
-      <div><strong>8</strong><span>Referral domains</span></div>
-      <div><strong>22</strong><span>Treatment labels</span></div>
-      <div><strong>21</strong><span>Models evaluated</span></div>
-    </div>
-    <section class="section wrap overview" id="overview" aria-labelledby="overview-title">
-      <div><h2 id="overview-title">The triage task</h2>
-      <p>At intake, a patient describes what brought them to the clinic. A panoramic dental radiograph can reveal other conditions that also need attention. Which referrals belong in the care plan?</p>
-      <p>Dental-TriageBench asks a model to read both the chief complaint and the radiograph, select every applicable treatment label, and explain which findings support each referral.</p></div>
-      <figure><img src="assets/triage.webp" width="1422" height="764" alt="Illustrated triage encounter showing a patient describing lower tooth pain, a panoramic X-ray, and a clinician filling out a multi-label referral form."></figure>
-    </section>
-    <div class="band">
-      <section class="section wrap" id="benchmark" aria-labelledby="bench-title">
-        <h2 id="bench-title">Building the benchmark</h2>
-        <p class="lead">Two senior dentists independently reviewed each de-identified case, assigned treatment labels, and wrote a clinical rationale. They then resolved disagreements to produce a shared reference for evaluation.</p>
-        <figure class="plate"><a href="assets/annotation.webp" aria-label="Open the full-size benchmark construction diagram"><img loading="lazy" src="assets/annotation.webp" width="2300" height="1179" alt="Workflow from privacy masking and case selection through independent annotations, consensus review, and model evaluation."></a></figure>
-        <div class="distribution"><div><h3>One case can need several referrals</h3><p>Across the 246 cases, 78.9% involve more than one referral domain. Oral and maxillofacial surgery and periodontology account for the largest shares of positive domain labels.</p></div>
-        <figure class="plate"><a href="assets/distribution.webp" aria-label="Open the full-size domain distribution charts"><img loading="lazy" width="2300" height="857" src="assets/distribution.webp" alt="Domain frequencies and case complexity. Two-domain cases are the most common, at 35.4% of the cohort."></a></figure></div>
-      </section>
-    </div>
-    <section class="section wrap" id="results" aria-labelledby="results-title">
-      <h2 id="results-title">Main results</h2>
-      <p class="lead">On the 22 treatment labels, three junior dentists averaged <strong>0.402 Macro-F1</strong>. Gemini-3-Flash achieved the highest model score at <strong>0.302</strong>. Grouping predictions into eight broader referral domains improved Macro-F1 for every model.</p>
-      <div class="table-box">
-        <table class="summary"><caption>Macro-F1 by referral level</caption><thead><tr><th scope="col">Evaluator</th><th scope="col">22 treatment labels</th><th scope="col">8 referral domains</th></tr></thead>
-        <tbody><tr class="human"><th scope="row">Junior dentists <small>(mean)</small></th><td>0.402</td><td>0.562</td></tr>
-        <tr><th scope="row">Gemini-3-Flash</th><td><strong>0.302</strong></td><td>0.488</td></tr>
-        <tr><th scope="row">Gemini-3-Pro</th><td>0.294</td><td><strong>0.493</strong></td></tr></tbody></table>
+    </details>
+  </div>
+</section>
+
+
+<!-- ================= Multimodality Ablation ================= -->
+<section class="section section-alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Multimodality Is Essential for Dental Triage</h2>
+    <p class="section-lead">Chief complaints encode symptom location and patient intent, whereas OPGs reveal structural and often asymptomatic pathology. Removing either modality degrades triage performance across all tested frontier models.</p>
+    <div class="columns is-vcentered">
+      <div class="column is-7">
+        <figure class="chart">
+          <img loading="lazy" src="static/images/modality_ablation.webp" alt="Fine-grained Macro-F1 across CC-only, OPG-only, and CC+OPG settings for Gemini-3-Flash, GPT-5.2, and Claude-Sonnet-4-5. Combined CC+OPG consistently achieves the highest score.">
+          <figcaption>Fine-grained Macro-F1 under Chief Complaint only (<i>CC-only</i>), radiograph only (<i>OPG-only</i>), and combined (<i>CC+OPG</i>) inputs.</figcaption>
+        </figure>
       </div>
-      <details><summary>Full results for all 21 models</summary>
-      <div class="wide-table" tabindex="0" role="region" aria-label="Full results table, scroll horizontally on small screens"><table class="full">
-        <caption>Zero-shot model results and the junior dentist baseline</caption>
-        <thead><tr><th rowspan="2" scope="col">Evaluator</th><th colspan="4" scope="colgroup">22 treatment labels</th><th colspan="4" scope="colgroup">8 referral domains</th></tr>
-        <tr><th scope="col">Macro-F1</th><th scope="col">Macro-Recall</th><th scope="col">Micro-F1</th><th scope="col">Exact match</th><th scope="col">Macro-F1</th><th scope="col">Macro-Recall</th><th scope="col">Micro-F1</th><th scope="col">Exact match</th></tr></thead><tbody><tr class="group"><th scope="rowgroup" colspan="9">Proprietary models</th></tr>
-<tr><th scope="row">Claude-Sonnet-4-5-20250929</th><td>0.269</td><td>0.275</td><td>0.350</td><td>0.024</td><td>0.442</td><td>0.466</td><td>0.565</td><td>0.130</td></tr>
-<tr><th scope="row">Claude-Opus-4.7</th><td>0.288</td><td>0.298</td><td>0.420</td><td>0.077</td><td>0.463</td><td>0.468</td><td>0.634</td><td>0.171</td></tr>
-<tr><th scope="row">GPT-5.2</th><td>0.272</td><td>0.239</td><td>0.404</td><td>0.041</td><td>0.398</td><td>0.320</td><td>0.576</td><td>0.215</td></tr>
-<tr><th scope="row">GPT-5.5</th><td>0.284</td><td>0.242</td><td>0.422</td><td>0.098</td><td>0.437</td><td>0.363</td><td>0.581</td><td>0.195</td></tr>
-<tr><th scope="row">Gemini-3-Flash</th><td>0.302</td><td>0.310</td><td>0.459</td><td>0.049</td><td>0.488</td><td>0.492</td><td>0.656</td><td>0.220</td></tr>
-<tr><th scope="row">Gemini-3-Pro</th><td>0.294</td><td>0.262</td><td>0.447</td><td>0.118</td><td>0.493</td><td>0.444</td><td>0.641</td><td>0.224</td></tr>
-<tr><th scope="row">Grok-4</th><td>0.232</td><td>0.187</td><td>0.329</td><td>0.094</td><td>0.392</td><td>0.317</td><td>0.529</td><td>0.187</td></tr>
-<tr><th scope="row">Kimi-K2.5</th><td>0.249</td><td>0.204</td><td>0.348</td><td>0.053</td><td>0.393</td><td>0.311</td><td>0.537</td><td>0.187</td></tr>
-<tr><th scope="row">Qwen-VL-Max-Latest</th><td>0.222</td><td>0.206</td><td>0.283</td><td>0.037</td><td>0.398</td><td>0.319</td><td>0.517</td><td>0.183</td></tr>
-</tbody>
-<tbody><tr class="group"><th scope="rowgroup" colspan="9">Open-source models</th></tr>
-<tr><th scope="row">GLM-4.1V-9B-Thinking</th><td>0.072</td><td>0.050</td><td>0.086</td><td>0.016</td><td>0.133</td><td>0.089</td><td>0.182</td><td>0.069</td></tr>
-<tr><th scope="row">InternVL3_5-8B</th><td>0.088</td><td>0.056</td><td>0.093</td><td>0.016</td><td>0.176</td><td>0.104</td><td>0.196</td><td>0.045</td></tr>
-<tr><th scope="row">MiMo-VL-7B-RL</th><td>0.125</td><td>0.093</td><td>0.175</td><td>0.020</td><td>0.266</td><td>0.184</td><td>0.386</td><td>0.146</td></tr>
-<tr><th scope="row">Ministral-3-14B-Instruct-2512</th><td>0.189</td><td>0.158</td><td>0.247</td><td>0.029</td><td>0.327</td><td>0.254</td><td>0.453</td><td>0.163</td></tr>
-<tr><th scope="row">Qwen2.5-VL-7B-Instruct</th><td>0.101</td><td>0.077</td><td>0.148</td><td>0.024</td><td>0.191</td><td>0.135</td><td>0.301</td><td>0.102</td></tr>
-<tr><th scope="row">Qwen3-VL-8B-Instruct</th><td>0.089</td><td>0.064</td><td>0.127</td><td>0.024</td><td>0.208</td><td>0.131</td><td>0.281</td><td>0.106</td></tr>
-<tr><th scope="row">LLaVA-onevision-qwen2-7b</th><td>0.064</td><td>0.049</td><td>0.095</td><td>0.000</td><td>0.134</td><td>0.084</td><td>0.187</td><td>0.045</td></tr>
-<tr><th scope="row">LLaVA-v1.6-mistral-7b-hf</th><td>0.014</td><td>0.008</td><td>0.019</td><td>0.004</td><td>0.032</td><td>0.017</td><td>0.058</td><td>0.008</td></tr>
-</tbody>
-<tbody><tr class="group"><th scope="rowgroup" colspan="9">Medical models</th></tr>
-<tr><th scope="row">HuatuoGPT-Vision-7B</th><td>0.074</td><td>0.058</td><td>0.101</td><td>0.004</td><td>0.121</td><td>0.072</td><td>0.188</td><td>0.061</td></tr>
-<tr><th scope="row">Lingshu-7B</th><td>0.076</td><td>0.056</td><td>0.115</td><td>0.012</td><td>0.172</td><td>0.108</td><td>0.277</td><td>0.094</td></tr>
-<tr><th scope="row">MedGemma-27b-it</th><td>0.121</td><td>0.094</td><td>0.173</td><td>0.029</td><td>0.266</td><td>0.194</td><td>0.357</td><td>0.130</td></tr>
-<tr><th scope="row">MedGemma-1.5-4b-it</th><td>0.059</td><td>0.036</td><td>0.068</td><td>0.008</td><td>0.116</td><td>0.068</td><td>0.140</td><td>0.041</td></tr>
-</tbody>
-<tbody><tr class="group"><th scope="rowgroup" colspan="9">Human baseline</th></tr>
-<tr><th scope="row">Human Baseline</th><td>0.402</td><td>0.431</td><td>0.525</td><td>0.083</td><td>0.562</td><td>0.613</td><td>0.727</td><td>0.272</td></tr>
-</tbody>
-      </table></div></details>
-      <div class="findings">
-        <article><h3>What does the radiograph add?</h3><p>All three models in the modality study achieved their highest treatment-level Macro-F1 when they received both the complaint and the panoramic radiograph (OPG).</p>
-        <figure class="plate"><a href="assets/modalities.webp" aria-label="Open the full-size modality comparison"><img loading="lazy" width="2116" height="1308" src="assets/modalities.webp" alt="For Gemini-3-Flash, GPT-5.2, and Claude-Sonnet-4.5, combined inputs outperform complaint-only and OPG-only inputs."></a></figure></article>
-        <article><h3>Which referrals do models miss?</h3><p>Models often predicted too few referral domains. Gemini-3-Pro selected 2.03 domains per case on average, compared with 2.60 in the senior dentists’ reference plans.</p>
-        <figure class="plate"><a href="assets/referrals.webp" aria-label="Open the full-size referral coverage chart"><img loading="lazy" width="2237" height="1450" src="assets/referrals.webp" alt="Distribution of referral counts. All six models shown predict fewer domains on average than the expert reference."></a></figure></article>
+      <div class="column is-5">
+        <p>At the case level, adding the missing modality yields substantial per-case F1 gains over the stronger unimodal input:</p>
+        <div class="table-wrap mt-3">
+          <table class="results compact">
+            <thead>
+              <tr><th class="left">Model</th><th>&Delta;F1 &gt; 0</th><th>&Delta;F1 &gt; 0.1</th><th>&Delta;F1 &gt; 0.2</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="left">Claude Sonnet 4.5</td><td>17.1%</td><td>13.0%</td><td>11.0%</td></tr>
+              <tr><td class="left">Gemini 3 Flash</td><td>26.0%</td><td>17.5%</td><td>10.2%</td></tr>
+              <tr class="highlight"><td class="left">GPT-5.2</td><td><b>35.4%</b></td><td><b>34.1%</b></td><td><b>27.6%</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Share of cases with positive case-level F1 gain after adding the missing modality. Dental-TriageBench probes genuine cross-modal evidence integration rather than unimodal shortcuts.</p>
       </div>
-    </section>
-    <section id="citation" class="band"><div class="section wrap"><div class="citation-head"><h2>Citation</h2><button id="copy" type="button" hidden>Copy BibTeX</button></div><pre><code id="bib">@inproceedings{he-etal-2026-dental,
+    </div>
+
+    <h3 class="title is-5 case-title">Case: complementary evidence from complaint and OPG</h3>
+    <figure class="wide-figure case-figure-narrow">
+      <img loading="lazy" src="static/images/modality_ablation_case_study.webp" alt="Modality ablation case study on Gemini-3-Flash: CC-only misses Minor O.S. for impacted third molars; OPG-only misses Gingivitis from bleeding gums; CC+OPG recovers all three labels.">
+      <figcaption>Representative modality-ablation case on Gemini-3-Flash. <b>CC-only</b> identifies Gingivitis and Exodontia but misses the impacted third molars requiring Minor O.S.; <b>OPG-only</b> captures surgical complexity but misses the patient's bleeding-gum complaint; only <b>CC+OPG</b> recovers the complete referral plan.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<!-- ================= Clinician-Grounded Failure Taxonomy ================= -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Clinician-Grounded Failure Taxonomy</h2>
+    <p class="section-lead">To understand <i>why</i> MLLMs fail beyond aggregate metrics, senior dentists defined five mutually exclusive root-cause failure dimensions over model rationales, scaled across all 246 cases for six representative models using Gemini-3-Pro as an LLM judge (<b>95.3%</b> agreement with senior dentist verification on 60 sampled outputs).</p>
+
+    <div class="columns is-vcentered">
+      <div class="column is-6">
+        <figure class="chart">
+          <img loading="lazy" src="static/images/failure_dimension.webp" alt="Stacked bar chart of five failure dimensions across Gemini-3-Pro, Claude-Sonnet-4-5, GPT5.2-chat, Grok-4, MedGemma-27B, and Ministral-14B. OPG Finding Omission dominates across every model.">
+          <figcaption>Frequency of five failure dimensions across six representative MLLMs over all 246 benchmark cases.</figcaption>
+        </figure>
+      </div>
+      <div class="column is-6">
+        <ul class="dim-list">
+          <li><span class="dim-tag dim-omission">Omission</span><span><b>OPG Finding Omission</b> is the single largest bottleneck across every model&mdash;MLLMs more often overlook radiographic pathology than actively misread it.</span></li>
+          <li><span class="dim-tag dim-misinterp">Misinterp.</span><span><b>OPG Misinterpretation</b> occurs when a model locates a lesion or tooth but misjudges its severity or restorability.</span></li>
+          <li><span class="dim-tag dim-protocol">Protocol</span><span><b>Protocol Misalignment</b> captures correctly perceived findings mapped to the wrong referral category (notably higher in Claude-Sonnet-4-5 and GPT-5.2).</span></li>
+          <li><span class="dim-tag dim-halluc">Halluc.</span><span><b>Hallucination</b> reflects fabricated lesions or anatomy unsupported by either text or OPG (pronounced in Claude-Sonnet-4-5, Grok-4, and MedGemma-27B).</span></li>
+          <li><span class="dim-tag dim-neglect">Neglect</span><span><b>Chief Complaint Neglect</b> is rare across all models, confirming that multimodal visual grounding and protocol mapping are the primary bottlenecks.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="extra-panel">
+      <summary>Human&ndash;LLM judge agreement confusion matrices (95.3% average accuracy across 60 sampled outputs)</summary>
+      <div class="panel-body">
+        <figure>
+          <img loading="lazy" src="static/images/confusion_matrices.webp" alt="Confusion matrices for human-judge agreement on the five failure dimensions over 60 sampled model outputs: D1 1.00, D2 0.97, D3 0.93, D4 0.93, D5 0.93.">
+          <figcaption class="has-text-centered">Senior dentist verification on 20 randomly sampled cases &times; 3 models (60 outputs total).</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <h3 class="title is-5 case-title">Representative failure case studies</h3>
+    <div class="columns equal-cards">
+      <div class="column is-6">
+        <figure class="wide-figure">
+          <img loading="lazy" src="static/images/case_medgemma.webp" alt="MedGemma-27B failure case study showing Chief Complaint Neglect (missing Gingivitis), Hallucination (fabricating multiple deciduous teeth), and OPG Finding Omission (missing impacted teeth 18, 28, 38, 48).">
+          <figcaption><b>MedGemma-27B:</b> Simultaneously exhibits complaint neglect (missing Gingivitis), hallucination of multiple retained deciduous teeth, and OPG omission of four impacted wisdom teeth (missing Minor O.S.).</figcaption>
+        </figure>
+      </div>
+      <div class="column is-6">
+        <figure class="wide-figure">
+          <img loading="lazy" src="static/images/case_gemini.webp" alt="Gemini-3-Pro failure case study showing OPG Misinterpretation on teeth 36 and 27 leading to false positive Molar Endodontics and Crowns, plus Protocol Misalignment on impacted tooth 48 missing Exodontia.">
+          <figcaption><b>Gemini-3-Pro:</b> Misinterprets teeth 36 and 27 (causing over-triage to Molar Endodontics and Crowns) while recognizing impacted tooth 48 yet failing to map it to OMFS Exodontia (protocol misalignment).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= Complexity & Under-Referral Risk ================= -->
+<section class="section section-alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Multi-Domain Complexity &amp; Under-Referral Risk</h2>
+    <p class="section-lead">As the number of required referral domains grows, the gap between MLLMs and human dentists widens sharply: models systematically compress referral plans into narrower sets, trading away patient safety via omission-heavy under-triage.</p>
+
+    <div class="columns is-vcentered">
+      <div class="column is-7">
+        <figure class="chart">
+          <img loading="lazy" src="static/images/complexity_vs_performance.webp" alt="Case-level Micro-F1 versus case complexity level (1 to 5+ positive domains). Human average stays flat around 0.51-0.57, whereas Gemini-3-Pro drops from 0.586 to 0.357 and GPT-5.2 from 0.461 to 0.280.">
+          <figcaption>Case-level Micro-F1 stratified by case complexity (number of ground-truth referral domains).</figcaption>
+        </figure>
+      </div>
+      <div class="column is-5">
+        <h3 class="title is-5">Sharp degradation on complex cases</h3>
+        <ul class="findings">
+          <li><b>Junior dentists stay stable</b> across complexity levels: 0.548 on single-domain cases, 0.510 on 4-domain cases, and <b>0.565</b> on 5+ domain cases.</li>
+          <li><b>All MLLMs degrade steeply</b> as concurrent conditions accumulate: Gemini-3-Pro drops from <b>0.586 &rarr; 0.357</b>, and GPT-5.2 drops from <b>0.461 &rarr; 0.280</b>.</li>
+          <li>The core bottleneck is maintaining complete referral coverage across simultaneous findings.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="title is-5 case-title">Systematic under-coverage and clinical risk trade-off</h3>
+    <div class="columns equal-cards">
+      <div class="column is-6">
+        <figure class="chart">
+          <img loading="lazy" src="static/images/positive_label_dist.webp" alt="Proportion of cases by predicted number of positive referral domains. Ground Truth averages 2.60 and Human avg 2.85, whereas Gemini-3-Pro predicts 2.03, GPT-5.2 1.57, Grok-4 1.46, Ministral-14B 1.24, and MedGemma-27B 0.86.">
+          <figcaption><b>Predicted referral breadth per case.</b> Ground truth (mean 2.60) and human dentists (2.85) assign multi-domain referrals in nearly 80% of cases; MLLMs systematically predict narrower sets (e.g., GPT-5.2: 1.57, MedGemma-27B: 0.86).</figcaption>
+        </figure>
+      </div>
+      <div class="column is-6">
+        <figure class="chart">
+          <img loading="lazy" src="static/images/triage_risk_scatter.webp" alt="Scatter plot of Omission Risk vs Over-referral Risk (lower-left is preferred). Human dentists achieve markedly lower omission risk than all MLLMs without excessive over-referral.">
+          <figcaption><b>Omission risk vs. over-referral risk</b> (lower-left preferred; bubble size reflects fine-grained Macro-F1). Human dentists preserve safer referral coverage, whereas MLLMs incur high omission risk without meaningful efficiency gains.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= BibTeX ================= -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">BibTeX</h2>
+    <div class="bibtex-wrap">
+      <button class="button is-small copy-btn" type="button" onclick="copyBib(this)"><span class="icon"><i class="far fa-copy"></i></span><span>Copy</span></button>
+<pre id="bibtex"><code>@inproceedings{he-etal-2026-dental,
   title     = {Dental-{T}riage{B}ench: Benchmarking Multimodal Reasoning for Hierarchical Dental Triage},
   author    = {He, Ziyi and Feng, Yushi and Yang, Shuangyu and Zhu, Yinghao and
                Zhang, Xichen and Patrick, Tai Pak Chuen and Yuet, Lo Hei and
@@ -116,8 +394,29 @@
   address   = {Budapest, Hungary},
   publisher = {Association for Computational Linguistics},
   pages     = {3987--4012},
+  url       = {https://aclanthology.org/2026.emnlp-main.174/},
   doi       = {10.18653/2026.emnlp-main.174}
-}</code></pre><span id="copy-status" class="sr" role="status"></span></div></section>
-  </main>
-  <footer class="wrap"><span>Dental-TriageBench</span><span>EMNLP 2026 · Budapest</span></footer>
-</body></html>
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
+      <p><b>Dental-TriageBench</b> &middot; Accepted at EMNLP 2026 (Main Conference)</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function copyBib(btn) {
+    navigator.clipboard.writeText(document.getElementById('bibtex').innerText).then(function () {
+      var label = btn.querySelector('span:last-child');
+      label.textContent = 'Copied';
+      setTimeout(function () { label.textContent = 'Copy'; }, 1500);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+/* Dental-TriageBench project page. Layout follows the MobileWeave / Nerfies template; accent color echoes the clinical teal palette of the paper figures. */
+:root {
+  --dt-accent: #167c80;
+  --dt-accent-dark: #105e61;
+  --dt-accent-light: #e6f4f4;
+  --dt-human-bg: #e9f6ec;
+  --ink: #1f2328;
+  --ink-2: #4b5563;
+  --ink-3: #6b7280;
+  --line: #e5e7eb;
+  --alt-bg: #f6fafb;
+  --warn: #c05621;
+  --gain: #2e9140;
+  color-scheme: light;
+}
+
+html, body {
+  overflow-x: clip;
+}
+body {
+  font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--ink);
+}
+.title, .publication-title { font-family: 'Google Sans', 'Noto Sans', sans-serif; color: var(--ink); }
+a { color: var(--dt-accent); }
+a:hover { color: var(--dt-accent-dark); }
+
+/* ---------- Title block ---------- */
+.hero-body { padding-top: 3.8rem; padding-bottom: 1.5rem; }
+.venue-wrap { margin-bottom: 1.05rem; }
+.venue-badge {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.45rem;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background: var(--dt-accent-light);
+  border: 1px solid #b6dede;
+  color: var(--dt-accent-dark);
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.venue-badge strong { color: var(--dt-accent-dark); font-weight: 700; }
+.venue-badge .venue-dot { color: #7bb5b7; }
+.publication-title { font-size: 2.55rem !important; line-height: 1.22; font-weight: 500; }
+.dt-name { color: var(--dt-accent); font-weight: 700; }
+.publication-authors { margin-top: 1.4rem; font-family: 'Google Sans', sans-serif; line-height: 1.65; }
+.publication-authors .author-block { display: inline-block; margin: 0 0.2rem; }
+.publication-affiliations { margin-top: 0.65rem; color: var(--ink-2); line-height: 1.6; }
+.publication-affiliations .author-block { display: inline-block; margin: 0 0.55rem; }
+.author-notes { margin-top: 0.45rem; color: var(--ink-3); }
+.publication-links { margin-top: 1.45rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+.link-btn { background-color: #363636 !important; padding-left: 1.25rem; padding-right: 1.25rem; }
+.link-btn:hover { background-color: #1f1f1f !important; }
+
+/* ---------- Sections ---------- */
+.section { padding: 3rem 1.5rem; }
+.section-alt { background: var(--alt-bg); }
+.section .title.is-3 { margin-bottom: 1.5rem; }
+.section-lead { color: var(--ink-2); text-align: center; max-width: 780px; margin: -0.5rem auto 1.75rem; line-height: 1.65; }
+.body-text { margin-top: 1.25rem; line-height: 1.7; color: var(--ink); }
+.content p, .column p { line-height: 1.7; }
+.case-title { margin-top: 2.5rem; margin-bottom: 0.9rem !important; }
+
+figure img { display: block; width: 100%; height: auto; }
+.teaser { max-width: 780px; margin: 0 auto 2.25rem; }
+figcaption { margin-top: 0.75rem; font-size: 0.9rem; color: var(--ink-2); line-height: 1.55; }
+.teaser figcaption { text-align: justify; }
+.wide-figure { background: #fff; border-radius: 10px; padding: 0.85rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); border: 1px solid var(--line); }
+.wide-figure figcaption { padding: 0 0.25rem; }
+.case-figure-narrow { max-width: 760px; margin: 0 auto; }
+.chart { background: #fff; border-radius: 10px; padding: 0.9rem; border: 1px solid var(--line); }
+.section-alt .chart { border-color: #dde8ea; }
+.equal-cards .column { display: flex; }
+.equal-cards .chart, .equal-cards .wide-figure { display: flex; flex-direction: column; width: 100%; }
+.equal-cards .chart img, .equal-cards .wide-figure img { margin-block: auto; }
+.equal-cards figcaption { margin-top: 0.85rem; }
+
+/* ---------- Stat tiles ---------- */
+.stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; }
+.stat-tile { border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem; background: #fff; }
+.stat-label { font-size: 0.84rem; color: var(--ink-2); }
+.stat-value { font-family: 'Noto Sans', sans-serif; font-weight: 600; font-size: 2.05rem; line-height: 1.2; color: var(--ink); margin-top: 0.2rem; }
+.stat-sub { font-size: 0.81rem; color: var(--ink-2); margin-top: 0.2rem; line-height: 1.4; }
+.stat-sub.is-gap::before { content: '▼ '; color: var(--warn); font-size: 0.68rem; }
+.stat-sub.is-accent::before { content: '● '; color: var(--dt-accent); font-size: 0.62rem; }
+.stat-note { margin-top: 0.75rem; font-size: 0.82rem; color: var(--ink-3); text-align: center; }
+
+@media (max-width: 768px) {
+  .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .publication-title { font-size: 1.85rem !important; }
+  .hero-body { padding-top: 2.6rem; }
+}
+
+/* ---------- Method / pipeline steps ---------- */
+.method-steps { margin-top: 1.75rem; }
+.method-steps .column p { font-size: 0.94rem; color: var(--ink-2); }
+.method-steps .title.is-5 { margin-bottom: 0.5rem; }
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dt-accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Expandable details ---------- */
+details.extra-panel {
+  margin-top: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.8rem 1.1rem;
+}
+details.extra-panel summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.93rem;
+  color: var(--dt-accent-dark);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+details.extra-panel summary::-webkit-details-marker { display: none; }
+details.extra-panel summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.18s ease;
+  color: var(--dt-accent);
+}
+details.extra-panel[open] summary::before { transform: rotate(90deg); }
+details.extra-panel .panel-body { margin-top: 1rem; }
+.taxonomy-img { max-width: 600px; margin: 0 auto; }
+
+/* ---------- Results tables ---------- */
+.table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.results { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-variant-numeric: tabular-nums; background: #fff; }
+table.results th, table.results td { padding: 0.4rem 0.58rem; text-align: center; white-space: nowrap; }
+table.results thead th { font-weight: 600; color: var(--ink); border-bottom: 1px solid var(--line); vertical-align: middle; }
+table.results thead tr:first-child th { border-top: 2px solid var(--ink); }
+table.results th.grp { font-style: italic; font-weight: 500; color: var(--ink-2); }
+table.results .left { text-align: left; }
+table.results .sep { border-left: 1px solid var(--line); }
+table.results tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+table.results tr.group td { background: #eaf3f4; text-align: left; font-weight: 600; font-style: italic; font-size: 0.84rem; color: #194d50; letter-spacing: 0.01em; padding-left: 0.65rem; }
+table.results tr.human td { background: var(--dt-human-bg); font-weight: 600; border-top: 1.5px solid var(--ink); }
+table.results tr.highlight td { background: var(--dt-accent-light); }
+table.results.compact th, table.results.compact td { padding: 0.45rem 0.55rem; }
+.table-note { margin-top: 0.7rem; font-size: 0.82rem; color: var(--ink-3); line-height: 1.55; }
+
+ul.findings { margin-top: 0.75rem; padding-left: 1.15rem; list-style: disc; }
+ul.findings li { margin-bottom: 0.55rem; line-height: 1.62; font-size: 0.95rem; }
+
+/* ---------- Failure dimension badges ---------- */
+.dim-list { list-style: none; padding-left: 0; margin-top: 0.75rem; }
+.dim-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.58;
+  font-size: 0.94rem;
+  color: var(--ink-2);
+}
+.dim-tag {
+  flex: 0 0 auto;
+  display: inline-block;
+  padding: 0.1rem 0.48rem;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #fff;
+}
+.dim-omission { background: #6d9eeb; }
+.dim-misinterp { background: #4ea74e; }
+.dim-protocol { background: #a07a55; }
+.dim-halluc { background: #f2a93b; }
+.dim-neglect { background: #ef7c8e; }
+
+/* ---------- BibTeX ---------- */
+.bibtex-wrap { position: relative; }
+.bibtex-wrap pre { background: #f5f6f8; border-radius: 8px; padding: 1.1rem 1.2rem; font-size: 0.82rem; white-space: pre-wrap; word-break: break-word; }
+.copy-btn { position: absolute; top: 0.55rem; right: 0.55rem; }
+.footer { padding: 2rem 1.5rem 2.8rem; background: #fafafa; font-size: 0.86rem; color: var(--ink-3); }
